@@ -8,9 +8,9 @@ on:
 
 jobs:
   release:
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-    runs-on: ubuntu-latest
     if:  startsWith(github.head_ref, 'release/')
     steps:
       - name: Checkout Code
@@ -39,4 +39,4 @@ jobs:
           generate_release_notes: true
           files: build/*.js
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PAT }}
