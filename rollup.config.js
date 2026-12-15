@@ -1,7 +1,6 @@
 import commonjs from '@rollup/plugin-commonjs';
 import nodeResolve from '@rollup/plugin-node-resolve';
 import typescript from '@rollup/plugin-typescript';
-import babel from '@rollup/plugin-babel';
 import json from '@rollup/plugin-json';
 import terser from '@rollup/plugin-terser';
 import serve from 'rollup-plugin-serve';
@@ -25,10 +24,6 @@ const plugins = [
 	nodeResolve(),
 	json(),
 	commonjs(),
-	babel({
-		exclude: 'node_modules/**',
-		babelHelpers: 'bundled',
-	}),
 	...(dev ? [serve(serveOpts)] : [terser()]),
 ];
 
